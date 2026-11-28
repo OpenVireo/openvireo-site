@@ -30,74 +30,74 @@ export const guides = {
         title: 'User Guide',
         description: 'Everything OpenVireo can do, explained chapter by chapter.',
         oldFile: 'OpenVireo_UserGuide.html',
-        related: { title: 'New here? Getting Started', url: '/docs/getting-started/', icon: 'ic-rocket-launch' },
+        related: { title: 'New here? Getting Started', url: '/docs/getting-started/', icon: 'fa-rocket' },
         chapters: {
             _interface_overview: {
-                weight: 10, icon: 'ic-view-column',
+                weight: 10, icon: 'fa-table-columns',
                 summary: 'Find your way around the main window, database picker, command bar, themes, settings, shortcuts, and command-line options.',
             },
             _database_operations: {
-                weight: 20, icon: 'ic-storage',
+                weight: 20, icon: 'fa-database',
                 summary: 'Create, store, and unlock databases, manage entries, search, merge, and keep backups.',
             },
             _database_settings: {
-                weight: 30, icon: 'ic-tune',
+                weight: 30, icon: 'fa-sliders',
                 summary: 'Change a database’s name, encryption, and other settings, and keep it in good shape.',
             },
             _remote_database_support: {
-                weight: 35, icon: 'ic-sync',
+                weight: 35, icon: 'fa-arrows-rotate',
                 summary: 'Sync a database stored elsewhere using your own download and upload commands, such as scp or rsync.',
             },
             _openvireo_sync_server: {
-                weight: 36, icon: 'ic-dns',
+                weight: 36, icon: 'fa-server',
                 summary: 'Sync a database automatically with your own OpenVireo Sync Server, pair devices, and open older versions.',
             },
             _openvireo_accounts: {
-                weight: 37, icon: 'ic-admin-panel-settings',
+                weight: 37, icon: 'fa-user-shield',
                 summary: 'Sign in to sync your vaults everywhere, share them with people and organizations, and set up service accounts.',
             },
             _password_generator: {
-                weight: 40, icon: 'ic-password',
+                weight: 40, icon: 'fa-dice',
                 summary: 'Password generator options in detail: length, character sets, advanced rules, passphrase word count, separators, case, and custom word lists.',
             },
             _importing_databases: {
-                weight: 50, icon: 'ic-input',
+                weight: 50, icon: 'fa-file-import',
                 summary: 'Bring in passwords from CSV files, other password managers, and KeePass 1 databases.',
             },
             _exporting_databases: {
-                weight: 60, icon: 'ic-output',
+                weight: 60, icon: 'fa-file-export',
                 summary: 'Export your database to use in other programs, to print, or to archive.',
             },
             _browser_integration: {
-                weight: 80, icon: 'ic-public',
+                weight: 80, icon: 'fa-globe',
                 summary: 'Connect the OpenVireo Browser extension to fill in logins on websites automatically.',
             },
             _passkeys: {
-                weight: 90, icon: 'ic-fingerprint',
+                weight: 90, icon: 'fa-fingerprint',
                 summary: 'Create passkeys and sign in with them, stored safely in your OpenVireo database.',
             },
             _auto_type: {
-                weight: 100, icon: 'ic-keyboard',
+                weight: 100, icon: 'fa-keyboard',
                 summary: 'Let OpenVireo type your usernames and passwords into any application or website.',
             },
             _secret_service_integration: {
-                weight: 110, icon: 'ic-visibility-off',
+                weight: 110, icon: 'fa-user-secret',
                 summary: 'Use OpenVireo as the Secret Service provider for other applications on Linux.',
             },
             _ssh_agent_integration: {
-                weight: 120, icon: 'ic-key',
+                weight: 120, icon: 'fa-key',
                 summary: 'Keep SSH keys in your database and add them to your SSH agent automatically.',
             },
             _command_line_tool: {
-                weight: 130, icon: 'ic-terminal',
+                weight: 130, icon: 'fa-terminal',
                 summary: 'Access and manage your database from a terminal with openvireo-kdbx.',
             },
             _reference: {
-                weight: 140, icon: 'ic-bookmark',
+                weight: 140, icon: 'fa-book-bookmark',
                 summary: 'Placeholders, auto-type actions, cross-references, backup paths, and other details.',
             },
             _license_and_disclaimers: {
-                weight: 150, icon: 'ic-balance',
+                weight: 150, icon: 'fa-scale-balanced',
                 summary: 'OpenVireo’s licence, warranty disclaimer, and limitation of liability.',
             },
         },
@@ -112,44 +112,44 @@ export const guides = {
         title: 'Getting Started',
         description: 'Download OpenVireo, create your first database, and connect your browser in a few easy steps.',
         oldFile: 'OpenVireo_GettingStarted.html',
-        related: { title: 'Read the full User Guide', url: '/docs/user-guide/', icon: 'ic-book' },
+        related: { title: 'Read the full User Guide', url: '/docs/user-guide/', icon: 'fa-book' },
         chapters: {
             _welcome: {
-                weight: 10, icon: 'ic-waving-hand',
+                weight: 10, icon: 'fa-door-open',
                 summary: 'What OpenVireo is, how it keeps your information safe, and the features it offers.',
             },
             _downloading_openvireo: {
-                weight: 20, icon: 'ic-download',
+                weight: 20, icon: 'fa-download',
                 summary: 'Download and install OpenVireo on Windows, macOS, or Linux, and check the download is genuine before you run it.',
             },
             _interface_overview: {
-                weight: 30, icon: 'ic-view-column',
+                weight: 30, icon: 'fa-table-columns',
                 summary: 'Find your way around the main window, database picker, command bar, view options, settings, and shortcuts.',
             },
             _openvireo_accounts: {
-                weight: 35, icon: 'ic-admin-panel-settings',
+                weight: 35, icon: 'fa-user-shield',
                 summary: 'Choose how to use OpenVireo: with an account, with your own sync server, or without an account.',
             },
             _database_operations: {
-                weight: 40, icon: 'ic-storage',
+                weight: 40, icon: 'fa-database',
                 summary: 'Create your first database, store and unlock it, and add and find your entries.',
             },
             _password_generator: {
-                weight: 50, icon: 'ic-password',
+                weight: 50, icon: 'fa-dice',
                 summary: 'Make a strong random password or an easy-to-remember passphrase with the built-in generator, then copy it into any login.',
                 // Same text as the User Guide chapter: point search engines at that one
                 canonical: '/docs/user-guide/password-generator/',
             },
             _browser_integration: {
-                weight: 60, icon: 'ic-public',
+                weight: 60, icon: 'fa-globe',
                 summary: 'Install and connect the OpenVireo Browser extension to fill in logins on websites.',
             },
             _contact_us: {
-                weight: 70, icon: 'ic-forum',
+                weight: 70, icon: 'fa-comments',
                 summary: 'Report bugs, request features, and get in touch with the OpenVireo project.',
             },
             _license_and_disclaimers: {
-                weight: 80, icon: 'ic-balance',
+                weight: 80, icon: 'fa-scale-balanced',
                 summary: 'OpenVireo\u2019s licence, warranty disclaimer, and limitation of liability.',
             },
         },
@@ -162,11 +162,11 @@ export const guides = {
 };
 
 const callouts = {
-    note: 'ic-info',
-    tip: 'ic-lightbulb',
-    important: 'ic-error',
-    warning: 'ic-warning',
-    caution: 'ic-local-fire-department',
+    note: 'fa-circle-info',
+    tip: 'fa-lightbulb',
+    important: 'fa-circle-exclamation',
+    warning: 'fa-triangle-exclamation',
+    caution: 'fa-fire',
 };
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -224,7 +224,7 @@ export function buildGuide(name, source, { assetDir, origin, updated: updatedDat
             const intro = decode(stripTags(body.match(/<div class="paragraph">\s*<p>([\s\S]*?)<\/p>/)?.[1] ?? ''));
             meta = {
                 weight: 1000 + parts.indexOf(part),
-                icon: 'ic-menu-book',
+                icon: 'fa-book-open',
                 summary: intro.length > 160 ? `${intro.slice(0, 160).replace(/\s+\S*$/, '')}\u2026` : intro,
             };
         }
@@ -282,7 +282,7 @@ export function buildGuide(name, source, { assetDir, origin, updated: updatedDat
         html = html.replace(
             /<div class="admonitionblock (\w+)">\s*<table>\s*<tr>\s*<td class="icon">\s*<i class="fa icon-\w+" title="([^"]*)"><\/i>\s*<\/td>\s*<td class="content">([\s\S]*?)<\/td>\s*<\/tr>\s*<\/table>\s*<\/div>/g,
             (_, kind, label, body) => `<aside class="callout callout-${kind}">
-<i class="ic ${callouts[kind] ?? 'ic-info'} callout-icon" aria-hidden="true"></i>
+<i class="fa-solid ${callouts[kind] ?? 'fa-circle-info'} callout-icon" aria-hidden="true"></i>
 <div class="callout-body">
 <p class="callout-label">${label}</p>
 ${body.trim()}

@@ -313,24 +313,20 @@
         padding-inline-start: 2rem;
         font-weight: 700;
 
-        &::before, &::after {
-            content: "";
+        &::before {
+            content: "\f00c";
             position: absolute;
             inset-inline-start: 0;
             top: .1em;
+            display: grid;
+            place-items: center;
             width: 1.35rem;
             height: 1.35rem;
-        }
-
-        &::before {
             border-radius: 50%;
             background: var(--colorBrandBackground);
-        }
-
-        &::after {
-            background: var(--colorNeutralForegroundOnBrand);
-            -webkit-mask: $ic-check center / .85rem no-repeat;
-            mask: $ic-check center / .85rem no-repeat;
+            color: var(--colorNeutralForegroundOnBrand);
+            font: var(--fa-font-solid);
+            font-size: .7rem;
         }
     }
 }
