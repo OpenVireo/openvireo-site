@@ -550,8 +550,8 @@ menu:
         </fluent-accordion-item>
 
         <fluent-accordion-item id="faq-msvc-runtime-missing">
-            <span slot="heading">I am getting "System Error: VCRUNTIME140_1.dll was not found" when starting OpenVireo. Why?</span>
-                <p>This error indicates that you are missing the MSVC runtime library (Microsoft Visual C++ Redistributable). You can <a href="https://aka.ms/vc14/vc_redist.x64.exe">download the latest version from Microsoft</a>. A download link can also be found on our <a href="{{< baseurl >}}download/#windows">downloads page</a>.
+            <span slot="heading">I am getting "System Error: MSVCP140.dll was not found" (or VCRUNTIME140_1.dll) when starting OpenVireo. Why?</span>
+                <p>Versions before 1.1.1 needed the Microsoft Visual C++ Redistributable installed separately. OpenVireo 1.1.1 and later include it, so <a href="{{< baseurl >}}download/#windows">download the latest version</a> and the error goes away. If you have to stay on an older version, install the <a href="https://aka.ms/vc14/vc_redist.x64.exe">Visual C++ Redistributable from Microsoft</a>.
         </fluent-accordion-item>
     </fluent-accordion>
 

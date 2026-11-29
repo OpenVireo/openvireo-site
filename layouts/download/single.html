@@ -147,7 +147,6 @@
 
                     {{ partial "button.html" (dict "href" $winMsi "text" "Download for Windows" "appearance" "primary" "size" "hero" "icon" "fa-solid fa-download" "class" (cond (ne $v "") "download" "")) }}
                     {{ partial "download-version.html" (dict "v" $v "beta" $beta "releases" $releases) }}
-                    <p class="text-bold requires-msvc">Requires <a href="https://aka.ms/vc14/vc_redist.x64.exe">MSVC Redistributable</a></p>
                     {{- if $v }}
                     <div class="download-links">
                         {{ partial "download-sidecars.html" (dict "rel" $rel "base" $base) }}
