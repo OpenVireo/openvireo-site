@@ -27,6 +27,8 @@
         | js.Build (dict "targetPath" "assets/js/site.js" "format" "esm" "target" "es2022" "minify" hugo.IsProduction "sourceMap" (cond hugo.IsProduction "" "inline"))
         | fingerprint -}}
     <script type="module" src="{{ $script.RelPermalink }}"></script>
+    {{- /* Self-hosted, cookieless Umami (see /privacy/). data-domains keeps local and preview builds out of the stats. */}}
+    <script defer src="https://stats.openvireo.com/script.js" data-website-id="5e8821ac-7fdc-4644-9442-219d8942580e" data-domains="openvireo.com,www.openvireo.com" data-do-not-track="true"></script>
     {{- block "head" . }}{{ end }}
 </head>
 <body>
