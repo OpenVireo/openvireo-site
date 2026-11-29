@@ -36,6 +36,11 @@ menu:
     ciphertext and cannot read your passwords. We also keep the metadata needed to run the service, such as device and session
     records, vault and organization membership, and an audit log for organizations.</p>
 
+<p>To keep the service running, our servers send operational metrics and logs to Grafana Labs in the United States, which keeps
+    them for 14 days. Metrics are counts and timings, such as how many requests a server answered and how long they took. Before
+    anything leaves our servers, IP addresses, email addresses, browser details and tokens are removed from the logs. Neither
+    contains your vaults or anything from them. Sync servers you host yourself send nothing to us or to Grafana Labs.</p>
+
 <h2 id="payments">Paid plans</h2>
 
 <p>On this website, plans are paid through Stripe, which takes the payment and keeps your payment details. We keep the
