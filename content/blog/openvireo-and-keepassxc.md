@@ -41,7 +41,7 @@ offline, and no lock-in.
 
 ## What OpenVireo adds
 
-- **Sync that merges.** With a free account, or your [own sync server]({{< baseurl >}}self-hosted/), every device keeps
+- **Sync that merges.** With a free account, or your [own sync server](/self-hosted/), every device keeps
   a full copy of your vault and merges changes from the others. Two edits on two devices both survive. There are no
   conflicted copies to sort out.
 - **An iPhone app and a web app.** [OpenVireo for iPhone]({{< baseurl >}}ios/) fills passwords and passkeys in Safari

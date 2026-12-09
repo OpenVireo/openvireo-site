@@ -87,7 +87,8 @@ can't read anything.
 
 The [sync server](https://developer.openvireo.com/self-hosting/) is open source, and you can run it on your own machine with no
 account at all: one signed binary for Linux, macOS or Windows, with a token per device and your database's own
-password. The guarantees above don't depend on trusting us; on your own server, you don't have to.
+password. The guarantees above don't depend on trusting us; on your own server, you don't have to. The
+[self-hosted password manager page](/self-hosted/) covers what you need and what your server stores.
 
 The clients are open source too: the [desktop app](https://github.com/openvireo/openvireo), the
 [browser extension](https://github.com/openvireo/openvireo-browser) and the

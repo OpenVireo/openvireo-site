@@ -1,14 +1,17 @@
 ---
 title: "Self-host your password sync in 15 minutes"
+seoTitle: "Self-host a KeePass sync server with Docker in 15 minutes"
 author: "Bongani Mbigi"
 date: 2026-11-20
 category: "Features"
-description: "A step-by-step guide to running the OpenVireo Sync Server with Docker and Caddy, then syncing your computer and iPhone to it."
+description: "Run the open-source OpenVireo Sync Server with Docker Compose and Caddy HTTPS, then sync your KeePass database to your computer and iPhone. Step by step."
 ---
 
 The OpenVireo Sync Server keeps your KeePass files in sync between your computers and your iPhone, on hardware you
 control. It's one free, open-source program, and it never sees your passwords: it stores encrypted files and nothing
-it can open. This guide takes you from an empty server to two synced devices, with HTTPS, in about 15 minutes.
+it can open. This guide takes you from an empty server to two synced devices, with HTTPS, in about 15 minutes. It uses the
+sync server 0.3.0, the current release. For what self-hosting gives you and what it doesn't, see
+[self-hosting OpenVireo](/self-hosted/).
 
 <!--more-->
 
@@ -36,7 +39,7 @@ Create `compose.yaml`:
 ```yaml
 services:
   sync:
-    image: ghcr.io/openvireo/openvireo-sync-server:0.2.0
+    image: ghcr.io/openvireo/openvireo-sync-server:0.3.0
     restart: unless-stopped
     environment:
       SYNC_BEHIND_PROXY: "1"     # TLS is handled by Caddy in front
@@ -72,7 +75,10 @@ docker compose up -d
 ```
 
 Caddy gets a certificate on its own within a few seconds. The sync server isn't published on any port of its own: only
-Caddy can reach it.
+Caddy can reach it. Check it's up with `curl https://sync.example.com/api/v1/health`.
+
+Once HTTPS works, you can also have the server send HSTS, so browsers only ever reach it over HTTPS: add
+`SYNC_HSTS: "max-age=31536000"` under `environment` and run `docker compose up -d` again.
 
 ## 2. Add yourself
 
@@ -118,11 +124,13 @@ Another computer works the same way: enter the pairing code where OpenVireo asks
 ## 5. Back it up
 
 Your devices each have a full copy of every database, so a dead server doesn't lose any passwords. Still, back up the
-server, so you keep its previous versions and don't have to re-pair everything. Everything is in `./data`:
+server, so you keep its previous versions and don't have to re-pair everything. Everything is in `./data`, which
+belongs to the server's user, hence `sudo`:
 
 ```sh
-sqlite3 data/users.sqlite ".backup 'backups/users.sqlite'"
-rsync -a --exclude users.sqlite data/ backups/data/
+mkdir -p backups
+sudo sqlite3 data/users.sqlite ".backup 'backups/users.sqlite'"
+sudo rsync -a --exclude users.sqlite data/ backups/data/
 ```
 
 `users.sqlite` can change while the server runs, so it's copied with SQLite's online backup. The databases themselves
@@ -131,11 +139,13 @@ tokens, but keep it private anyway.
 
 ## Day-to-day
 
-- **Lost a device?** `openvireo-sync-server devices list alice`, then `devices revoke alice <id>`. Its token stops
+- **Lost a device?** `docker compose exec sync openvireo-sync-server devices list alice`, then
+  `devices revoke alice <id>` the same way. Its token stops
   working at once. If whoever has it might know your master password, change that too.
 - **Restore an older version.** The server keeps the last 10 versions of each database (`SYNC_HISTORY_SIZE`).
 - **Upgrade.** Change the image tag in `compose.yaml` and run `docker compose up -d`. Check the
-  [releases](https://github.com/OpenVireo/openvireo-sync-server/releases) for notes first.
+  [releases](https://github.com/OpenVireo/openvireo-sync-server/releases) for notes first. While the server is 0.x,
+  a minor release (0.3 to 0.4) can change the API; a tag like `:0.3` gets only fixes.
 - **Family on the same server.** Add each person with `users add`. Each user has their own databases and can't see
   anyone else's.
 
@@ -151,6 +161,6 @@ tokens, but keep it private anyway.
 The same apps sign in to a free OpenVireo account, and moving a database there takes a few clicks. You can go the
 other way at any time by exporting a KeePass file.
 
-The full reference, including Postgres and S3 storage, systemd, nginx and the API, is in the
-[sync server docs](https://developer.openvireo.com/self-hosting/). Why self-host with OpenVireo at all is on the
-[self-hosting page]({{< baseurl >}}self-hosted/).
+The full reference, including Postgres and S3 storage, systemd, nginx, monitoring and the API, is in the
+[sync server docs](https://developer.openvireo.com/self-hosting/). Requirements, what the server stores and common
+questions are on the [self-hosted password manager page](/self-hosted/).

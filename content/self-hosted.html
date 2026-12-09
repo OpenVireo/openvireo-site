@@ -1,7 +1,7 @@
 ---
 title: Self-hosted password manager
-seoTitle: "Self-hosted password manager with KeePass sync – OpenVireo"
-description: Run your own password sync server. OpenVireo keeps encrypted KeePass files in sync across desktop, iPhone and web from one free, open-source binary or Docker image.
+seoTitle: "Open-source self-hosted password manager & KeePass sync"
+description: Self-host your password sync with Docker or one binary. Free and open source; vaults are encrypted on your devices, so the server never sees a password.
 layout: landing
 eyebrow: Self-hosting
 lead: >-
@@ -14,10 +14,18 @@ secondary:
 faq:
   - q: Is the self-hosted server free?
     a: Yes. The sync server, the desktop app, the browser extension and the CLI are free with no limits. Plans only pay for the hosted service. See <a href="/pricing/">pricing</a>.
+  - q: Can the server see my passwords?
+    a: No. Your devices encrypt each database as a standard KeePass (KDBX) file before it's uploaded, with a master password and keys that never leave them. The server stores that encrypted file, its last 10 versions (by default), and hashes of each device's token. It checks the file signature and never parses the contents.
+  - q: Do I need Postgres or another database server?
+    a: No. By default the server keeps everything in one data directory, with users and devices in a built-in SQLite file. Postgres and an S3-compatible bucket are optional, for running several instances behind a load balancer. See <a href="https://developer.openvireo.com/self-hosting/configuration/#storage">Storage</a>.
   - q: Will it run on a Raspberry Pi or a small VPS?
     a: Yes. There are signed release binaries for Linux on x64 and arm64, plus macOS and Windows, and a Docker image. It stores data in SQLite by default, or in Postgres and S3. See <a href="https://developer.openvireo.com/self-hosting/install/">Installing and deploying</a>.
   - q: Do I need HTTPS?
     a: For anything other than localhost, yes. Each device's access token is sent with every request, so put the server behind a TLS reverse proxy such as Caddy or nginx. See <a href="https://developer.openvireo.com/self-hosting/install/#https-and-reverse-proxies">HTTPS and reverse proxies</a>.
+  - q: Is there a Docker Compose example?
+    a: Yes. <a href="/blog/self-host-sync-in-15-minutes/">Self-host your password sync in 15 minutes</a> walks through a Docker Compose file with the sync server and Caddy for HTTPS, from an empty server to a synced computer and iPhone.
+  - q: How do I back up the server?
+    a: Copy its data directory, using SQLite's online backup for <code>users.sqlite</code>; the databases are written atomically, so they can be copied while the server runs. Your devices also keep full copies of every database. See <a href="https://developer.openvireo.com/self-hosting/operations/#backups">Backups</a>.
   - q: What happens if my server goes down?
     a: Nothing is lost. Every device keeps a complete KeePass file and keeps working offline. When the server is back, the devices merge their changes.
   - q: Can my family share passwords on my server?
@@ -63,6 +71,30 @@ faq:
     </div>
 </div>
 
+<h2 id="what">What you run, and what stays on your devices</h2>
+<p>You self-host one thing: the sync server. The apps are the same OpenVireo apps everyone uses, pointed at your
+    server instead of a hosted account. There's no account server, email or sign-up to run.</p>
+<ul>
+    <li><strong>On your devices:</strong> your master password and keys, and a full copy of each database. Encryption
+        and decryption happen here, and merging two copies does too.</li>
+    <li><strong>On your server:</strong> each database as an encrypted KeePass (KDBX) file, its previous versions (the
+        last 10 by default), and users and devices with SHA-256 hashes of their tokens. Nothing it stores can be
+        decrypted without a master password it never receives.</li>
+</ul>
+
+<h2 id="requirements">What you need</h2>
+<ul>
+    <li><strong>A machine to run it on.</strong> Linux on x64 or arm64 (a statically linked binary for any
+        distribution), macOS 13.3 or later, Windows 10, 11 or Server 2016 or later, or Docker on linux/amd64 or
+        linux/arm64. For an always-on server, Linux with the included systemd unit or Docker is the best supported.</li>
+    <li><strong>No database server.</strong> Users, devices and files live in one data directory with a built-in
+        SQLite file. Postgres and an S3-compatible bucket are optional, for several instances behind a load
+        balancer. One instance with a data directory serves a household or a small team.</li>
+    <li><strong>HTTPS for anything beyond localhost.</strong> A domain name and a TLS reverse proxy such as Caddy or
+        nginx in front of the server. The apps refuse a plain <code>http://</code> server unless it's on the same
+        computer.</li>
+</ul>
+
 <h2 id="how">How sync works</h2>
 <ol class="cmp-steps">
     <li>A device downloads the server's copy of the database, still encrypted.</li>
@@ -77,7 +109,7 @@ faq:
 <h2 id="set-up">Set up a server</h2>
 <p>On Linux, download a release, add yourself and a first device, and start it:</p>
 {{< highlight sh "linenos=false" >}}
-v=VERSION a=x64     # the release without the v, e.g. 0.2.0; a: x64 or arm64
+v=VERSION a=x64     # the release without the v, e.g. 0.3.0; a: x64 or arm64
 curl -fLO "https://github.com/OpenVireo/openvireo-sync-server/releases/download/v$v/openvireo-sync-server-$v-linux-$a.tar.gz"
 tar -xzf "openvireo-sync-server-$v-linux-$a.tar.gz" && cd "openvireo-sync-server-$v"
 ./openvireo-sync-server users add alice laptop   # prints the laptop's access token, once
@@ -86,8 +118,17 @@ tar -xzf "openvireo-sync-server-$v-linux-$a.tar.gz" && cd "openvireo-sync-server
 <p>Then in OpenVireo, open your database, go to <strong>Database › Database Settings › Remote Sync</strong>, choose
     <em>OpenVireo Sync Server</em> and enter the server URL, a database ID and the token. Add more devices with a
     pairing code; see <a href="https://developer.openvireo.com/self-hosting/users-and-devices/">Users and devices</a>.</p>
-<p><a href="https://developer.openvireo.com/self-hosting/install/" data-umami-event="self-hosted-docs-click" data-umami-event-doc="install">Installing and deploying</a> covers macOS and Windows, Docker, systemd and
-    HTTPS with Caddy or nginx.</p>
+<p>Or with Docker, using the image on GitHub Container Registry (linux/amd64 and linux/arm64):</p>
+{{< highlight sh "linenos=false" >}}
+docker run -d --name openvireo-sync -p 127.0.0.1:8787:8787 -v openvireo-sync:/data \
+  -e SYNC_BEHIND_PROXY=1 ghcr.io/openvireo/openvireo-sync-server:0.3
+docker exec openvireo-sync openvireo-sync-server users add alice laptop
+{{< /highlight >}}
+<p>For a complete Docker Compose setup with automatic HTTPS from Caddy, follow
+    <a href="/blog/self-host-sync-in-15-minutes/" data-umami-event="self-hosted-guide-click" data-umami-event-location="self-hosted-set-up">Self-host your password sync in 15 minutes</a>.
+    <a href="https://developer.openvireo.com/self-hosting/install/" data-umami-event="self-hosted-docs-click" data-umami-event-doc="install">Installing and deploying</a> covers macOS and Windows, checking signatures,
+    systemd and HTTPS with Caddy or nginx, and
+    <a href="https://developer.openvireo.com/self-hosting/configuration/" data-umami-event="self-hosted-docs-click" data-umami-event-doc="configuration">Configuration</a> lists every setting.</p>
 
 <h2 id="limits">What a self-hosted server doesn't do</h2>
 <ul class="cmp-ahead">

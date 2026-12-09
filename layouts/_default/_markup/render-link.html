@@ -1,6 +1,7 @@
 {{- /*
     Markdown links, rendered as Hugo does by default, plus Umami click events (data-umami-event) on links to the
-    App Store, the browser extension stores and GitHub so they count like the same links in the layouts.
+    App Store, the browser extension stores, GitHub, /self-hosted/ and the self-hosting docs so they count like the
+    same links in the layouts.
 */ -}}
 {{- $d := .Destination }}
 {{- $event := "" }}{{ $props := "" }}
@@ -10,6 +11,10 @@
     {{- $event = "extension-install-click" }}{{ $props = ` data-umami-event-platform="extension-chrome"` }}
 {{- else if strings.HasPrefix $d "https://addons.mozilla.org/" }}
     {{- $event = "extension-install-click" }}{{ $props = ` data-umami-event-platform="extension-firefox"` }}
+{{- else if or (strings.HasPrefix $d "/self-hosted/") (strings.HasPrefix $d (print site.BaseURL "self-hosted/")) }}
+    {{- $event = "self-hosted-click" }}
+{{- else if strings.HasPrefix $d "https://developer.openvireo.com/self-hosting/" }}
+    {{- $event = "self-hosted-docs-click" }}{{ $props = printf ` data-umami-event-doc="%s"` (strings.TrimSuffix "/" (strings.TrimPrefix "https://developer.openvireo.com/self-hosting/" (index (split $d "#") 0)) | default "overview") }}
 {{- else if strings.HasPrefix (lower $d) "https://github.com/openvireo/" }}
     {{- $event = "github-click" }}{{ $props = printf ` data-umami-event-repo="%s"` (index (split (strings.TrimPrefix "https://github.com/" (lower $d)) "/") 1) }}
 {{- end -}}
