@@ -16,8 +16,8 @@
         <h1 id="hero-heading" class="ov-hero-title">Your passwords.<br>Your device. <span>Your rules.</span></h1>
         <p class="ov-hero-lead">The open-source password manager that fills your logins everywhere and syncs end to end encrypted, or never touches a server at all.</p>
         <div class="ov-hero-actions">
-            {{ partial "button.html" (dict "href" (print $base "download") "text" "Download for free" "appearance" "primary" "size" "hero") }}
-            {{ partial "button.html" (dict "href" (print $webApp "?view=signup") "text" "Create an account" "appearance" "inverse-outline" "size" "hero") }}
+            {{ partial "button.html" (dict "href" (print $base "download") "text" "Download for free" "appearance" "primary" "size" "hero" "attrs" `data-umami-event="download-cta-click" data-umami-event-location="home-hero"`) }}
+            {{ partial "button.html" (dict "href" (print $webApp "?view=signup") "text" "Create an account" "appearance" "inverse-outline" "size" "hero" "attrs" `data-umami-event="signup-click" data-umami-event-location="home-hero"`) }}
         </div>
         <p class="ov-hero-note">Windows · macOS · Linux · iOS · Web · Firefox, Chrome and Edge</p>
     </div>
@@ -224,7 +224,7 @@
             <p class="ov-dark-lead">Shared vaults with roles, an audit log, and service accounts for CI jobs and servers. Prefer your own infrastructure? Run the open-source sync server.</p>
             <div class="ov-actions">
                 {{ partial "button.html" (dict "href" (print $base "pricing/#orgs") "text" "Family and team plans" "appearance" "inverse" "size" "large") }}
-                {{ partial "button.html" (dict "href" (print $base "self-hosted/") "text" "Run your own server" "appearance" "inverse-outline" "size" "large") }}
+                {{ partial "button.html" (dict "href" (print $base "self-hosted/") "text" "Run your own server" "appearance" "inverse-outline" "size" "large" "attrs" `data-umami-event="self-hosted-click" data-umami-event-location="home-teams"`) }}
             </div>
         </div>
         <div class="ov-org" role="img" aria-label="An example organization, Acme Inc on the Teams plan, with an owner, an admin, a member and a read-only service account">
@@ -248,7 +248,7 @@
 <section class="container ov-principles" aria-label="What we stand by">
     <div class="ov-principle">
         <h3>GPLv3</h3>
-        <p>Free and open source, now and forever. <a href="https://github.com/openvireo/openvireo">Read every line</a>.</p>
+        <p>Free and open source, now and forever. <a href="https://github.com/openvireo/openvireo" data-umami-event="github-click" data-umami-event-repo="openvireo" data-umami-event-location="home-principles">Read every line</a>.</p>
     </div>
     <div class="ov-principle">
         <h3>OPAQUE</h3>
@@ -260,7 +260,7 @@
     </div>
     <div class="ov-principle">
         <h3>Self-host</h3>
-        <p>Run your own sync server with no plans and no limits. <a href="{{ $base }}self-hosted/">Self-hosting</a>.</p>
+        <p>Run your own sync server with no plans and no limits. <a href="{{ $base }}self-hosted/" data-umami-event="self-hosted-click" data-umami-event-location="home-principles">Self-hosting</a>.</p>
     </div>
 </section>
 
@@ -289,7 +289,7 @@
             </a>
         </div>
         {{- with site.GetPage "/compare" }}
-        <p class="ov-soft-note">Coming from another password manager? <a href="{{ .RelPermalink }}">See how OpenVireo compares</a>, then bring your passwords with you: OpenVireo imports from 1Password, Bitwarden, Proton Pass and any KeePass app (<a href="{{ $base }}docs/user-guide/importing-databases/">how importing works</a>).</p>
+        <p class="ov-soft-note">Coming from another password manager? <a href="{{ .RelPermalink }}" data-umami-event="compare-click" data-umami-event-location="home-pricing">See how OpenVireo compares</a>, then bring your passwords with you: OpenVireo imports from 1Password, Bitwarden, Proton Pass and any KeePass app (<a href="{{ $base }}docs/user-guide/importing-databases/">how importing works</a>).</p>
         {{- end }}
     </div>
 </section>

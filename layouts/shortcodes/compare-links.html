@@ -2,6 +2,6 @@
 {{- with site.GetPage "/compare" }}
 <p>How do these plans compare?
     {{- $links := slice }}
-    {{- range .Pages.ByWeight }}{{ $links = $links | append (printf `<a href="%s">%s</a>` .RelPermalink .Title) }}{{ end }}
-    See {{ delimit $links ", " ", and " | safeHTML }}, or <a href="{{ .RelPermalink }}">all of them in one table</a>.</p>
+    {{- range .Pages.ByWeight }}{{ $links = $links | append (printf `<a href="%s" data-umami-event="compare-click" data-umami-event-location="pricing-table" data-umami-event-page="%s">%s</a>` .RelPermalink .File.ContentBaseName .Title) }}{{ end }}
+    See {{ delimit $links ", " ", and " | safeHTML }}, or <a href="{{ .RelPermalink }}" data-umami-event="compare-click" data-umami-event-location="pricing-table" data-umami-event-page="index">all of them in one table</a>.</p>
 {{- end }}

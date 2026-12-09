@@ -10,7 +10,7 @@ menu:
 <section class="pr-hero container">
     <h1>Free on your device.<br><span>Fair for the cloud.</span></h1>
     <p class="pr-lead">OpenVireo is free and open source. The desktop app, the browser extension, the CLI, your local
-        databases and a <a href="{{< baseurl >}}self-hosted/">self-hosted sync server</a> are free, with no limits,
+        databases and a <a href="{{< baseurl >}}self-hosted/" data-umami-event="self-hosted-click" data-umami-event-location="pricing-hero">self-hosted sync server</a> are free, with no limits,
         always. Plans pay for the hosted service: storage on our servers, sharing and teams.</p>
 
     <div class="pr-controls js-only">
@@ -36,7 +36,7 @@ menu:
                     <span class="pr-note">Free forever</span>
                 </div>
                 <p class="pr-blurb">Sync one vault across all your devices.</p>
-                <a class="btn btn-large pr-cta" href="{{< web-app-url "?view=signup" >}}">Create an account</a>
+                <a class="btn btn-large pr-cta" data-umami-event="pricing-plan-click" data-umami-event-plan="free" data-umami-event-audience="personal" href="{{< web-app-url "?view=signup" >}}">Create an account</a>
                 <ul class="pr-features">
                     <li>Sync on all your devices</li>
                     <li>1 personal vault, 25 MB</li>
@@ -52,7 +52,7 @@ menu:
                     <span class="pr-note"><span class="pr-yearly">Or $2 a month</span><span class="pr-monthly">Or $18 a year</span></span>
                 </div>
                 <p class="pr-blurb">For people who keep their whole life in a vault.</p>
-                <a class="btn btn-large pr-cta" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
+                <a class="btn btn-large pr-cta" data-umami-event="pricing-plan-click" data-umami-event-plan="premium" data-umami-event-audience="personal" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
                 <ul class="pr-features">
                     <li>Everything in Free</li>
                     <li>Unlimited personal vaults, 1 GB each</li>
@@ -76,7 +76,7 @@ menu:
                     <span class="pr-note">Free forever</span>
                 </div>
                 <p class="pr-blurb">Try it with one other person.</p>
-                <a class="btn btn-large pr-cta" href="{{< web-app-url "?view=signup" >}}">Create an account</a>
+                <a class="btn btn-large pr-cta" data-umami-event="pricing-plan-click" data-umami-event-plan="free" data-umami-event-audience="orgs" href="{{< web-app-url "?view=signup" >}}">Create an account</a>
                 <ul class="pr-features">
                     <li>2 members</li>
                     <li>2 shared vaults, 25 MB each</li>
@@ -93,7 +93,7 @@ menu:
                     <span class="pr-note">For up to 6 people. <span class="pr-yearly">Or $4 a month</span><span class="pr-monthly">Or $40 a year</span></span>
                 </div>
                 <p class="pr-blurb">The whole household, one bill.</p>
-                <a class="btn btn-large pr-cta" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
+                <a class="btn btn-large pr-cta" data-umami-event="pricing-plan-click" data-umami-event-plan="families" data-umami-event-audience="orgs" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
                 <ul class="pr-features">
                     <li>6 members</li>
                     <li>Unlimited shared vaults, 1 GB each</li>
@@ -109,7 +109,7 @@ menu:
                     <span class="pr-note"><span class="pr-yearly">Or $4 per member a month</span><span class="pr-monthly">Or $40 per member a year</span></span>
                 </div>
                 <p class="pr-blurb">Roles, shared vaults and CI secrets.</p>
-                <a class="btn btn-large pr-cta" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
+                <a class="btn btn-large pr-cta" data-umami-event="pricing-plan-click" data-umami-event-plan="teams" data-umami-event-audience="orgs" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
                 <ul class="pr-features">
                     <li>Unlimited members</li>
                     <li>Unlimited shared vaults, 1 GB each</li>
@@ -125,7 +125,7 @@ menu:
                     <span class="pr-note"><span class="pr-yearly">Or $6 per member a month</span><span class="pr-monthly">Or $60 per member a year</span></span>
                 </div>
                 <p class="pr-blurb">More storage and a year of history.</p>
-                <a class="btn btn-large pr-cta" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
+                <a class="btn btn-large pr-cta" data-umami-event="pricing-plan-click" data-umami-event-plan="business" data-umami-event-audience="orgs" href="{{< accounts-url "subscription/pricing" >}}">Start 14-day trial</a>
                 <ul class="pr-features">
                     <li>Unlimited members</li>
                     <li>Unlimited shared vaults, 5 GB each</li>
@@ -140,9 +140,10 @@ menu:
 
     <div class="pr-notes">
         <p>Paid plans start with a 14-day free trial (once per account or organization), and you can cancel any time.
-            <a href="{{< accounts-url "subscription/pricing" >}}">Choose a plan</a></p>
+            <a href="{{< accounts-url "subscription/pricing" >}}" data-umami-event="pricing-plan-click" data-umami-event-plan="choose" data-umami-event-audience="notes">Choose a plan</a></p>
         <p><strong>Security is never a paid extra.</strong> Two-step verification, account recovery, the Emergency Kit, device
             management, key rotation and export are in every plan, including Free.</p>
+        {{< compare-teaser >}}
     </div>
 </section>
 

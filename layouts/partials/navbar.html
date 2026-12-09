@@ -32,11 +32,11 @@
         </nav>
 
         <div class="header-actions">
-            <a class="btn btn-subtle btn-icon btn-large" href="https://github.com/openvireo/openvireo" aria-label="OpenVireo on GitHub" title="OpenVireo on GitHub">
+            <a class="btn btn-subtle btn-icon btn-large" href="https://github.com/openvireo/openvireo" data-umami-event="github-click" data-umami-event-repo="openvireo" data-umami-event-location="header" aria-label="OpenVireo on GitHub" title="OpenVireo on GitHub">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
             </a>
-            <a class="header-signin header-cta" href="{{ print $webApp "?view=signin" }}">Sign in</a>
-            {{ partial "button.html" (dict "href" (print .Site.BaseURL "download") "text" "Download" "appearance" (cond .IsHome "inverse" "ink") "size" "large" "class" "header-cta header-download") }}
+            <a class="header-signin header-cta" href="{{ print $webApp "?view=signin" }}" data-umami-event="signin-click" data-umami-event-location="header">Sign in</a>
+            {{ partial "button.html" (dict "href" (print .Site.BaseURL "download") "text" "Download" "appearance" (cond .IsHome "inverse" "ink") "size" "large" "class" "header-cta header-download" "attrs" `data-umami-event="download-cta-click" data-umami-event-location="header"`) }}
             <fluent-button class="nav-toggle js-only" appearance="subtle" size="large" icon-only aria-label="Open navigation" aria-controls="nav-drawer" aria-expanded="false">
                 <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </fluent-button>
@@ -55,10 +55,10 @@
                 {{- partial "nav-links.html" . }}
             </ul>
         </nav>
-        {{ partial "button.html" (dict "href" (print .Site.BaseURL "download") "text" "Download OpenVireo" "appearance" "primary" "size" "hero" "class" "btn-block drawer-cta") }}
+        {{ partial "button.html" (dict "href" (print .Site.BaseURL "download") "text" "Download OpenVireo" "appearance" "primary" "size" "hero" "class" "btn-block drawer-cta" "attrs" `data-umami-event="download-cta-click" data-umami-event-location="nav-drawer"`) }}
         <div class="row drawer-account">
-            {{ partial "button.html" (dict "href" (print $webApp "?view=signin") "text" "Sign in" "appearance" "outline" "size" "large") }}
-            {{ partial "button.html" (dict "href" (print $webApp "?view=signup") "text" "Create account" "appearance" "subtle" "size" "large") }}
+            {{ partial "button.html" (dict "href" (print $webApp "?view=signin") "text" "Sign in" "appearance" "outline" "size" "large" "attrs" `data-umami-event="signin-click" data-umami-event-location="nav-drawer"`) }}
+            {{ partial "button.html" (dict "href" (print $webApp "?view=signup") "text" "Create account" "appearance" "subtle" "size" "large" "attrs" `data-umami-event="signup-click" data-umami-event-location="nav-drawer"`) }}
         </div>
     </fluent-drawer-body>
 </fluent-drawer>

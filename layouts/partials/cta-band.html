@@ -2,10 +2,10 @@
     <div class="container mk-cta-inner">
         <h2 id="cta-heading" class="mk-cta-title">Forget your passwords.<br><span>Not your privacy.</span></h2>
         <div class="row row-center mk-cta-actions">
-            {{ partial "button.html" (dict "href" (print .Site.BaseURL "download") "text" "Download OpenVireo" "appearance" "ink" "size" "hero") }}
-            {{ partial "button.html" (dict "href" (print .Site.Params.webAppURL "?view=signup") "text" "Try the web app" "appearance" "outline" "size" "hero" "class" "btn-ghost") }}
+            {{ partial "button.html" (dict "href" (print .Site.BaseURL "download") "text" "Download OpenVireo" "appearance" "ink" "size" "hero" "attrs" `data-umami-event="download-cta-click" data-umami-event-location="cta-band"`) }}
+            {{ partial "button.html" (dict "href" (print .Site.Params.webAppURL "?view=signup") "text" "Try the web app" "appearance" "outline" "size" "hero" "class" "btn-ghost" "attrs" `data-umami-event="signup-click" data-umami-event-location="cta-band"`) }}
         </div>
         <p class="mk-cta-note">Free and open source, and ready in minutes.
-            <a href="https://github.com/openvireo/openvireo/blob/develop/.github/CONTRIBUTING.md">Contribute on GitHub</a></p>
+            <a href="https://github.com/openvireo/openvireo/blob/develop/.github/CONTRIBUTING.md" data-umami-event="github-click" data-umami-event-repo="openvireo" data-umami-event-location="cta-band">Contribute on GitHub</a></p>
     </div>
 </section>

@@ -1,0 +1,18 @@
+{{- /*
+    Markdown links, rendered as Hugo does by default, plus Umami click events (data-umami-event) on links to the
+    App Store, the browser extension stores and GitHub so they count like the same links in the layouts.
+*/ -}}
+{{- $d := .Destination }}
+{{- $event := "" }}{{ $props := "" }}
+{{- if strings.HasPrefix $d "https://apps.apple.com/app/" }}
+    {{- $event = "app-store-click" }}{{ $props = ` data-umami-event-platform="ios"` }}
+{{- else if strings.HasPrefix $d "https://chromewebstore.google.com/" }}
+    {{- $event = "extension-install-click" }}{{ $props = ` data-umami-event-platform="extension-chrome"` }}
+{{- else if strings.HasPrefix $d "https://addons.mozilla.org/" }}
+    {{- $event = "extension-install-click" }}{{ $props = ` data-umami-event-platform="extension-firefox"` }}
+{{- else if strings.HasPrefix (lower $d) "https://github.com/openvireo/" }}
+    {{- $event = "github-click" }}{{ $props = printf ` data-umami-event-repo="%s"` (index (split (strings.TrimPrefix "https://github.com/" (lower $d)) "/") 1) }}
+{{- end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}
+{{- with $event }} data-umami-event="{{ . }}"{{ $props | safeHTMLAttr }} data-umami-event-location="{{ $.Page.Section | default "page" }}"{{ end }}>{{ .Text }}</a>
+{{- /* trim */ -}}

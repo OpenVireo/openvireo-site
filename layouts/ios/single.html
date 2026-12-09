@@ -39,7 +39,7 @@
         </p>
         <div class="row row-center mk-hero-actions">
             {{- if $store }}
-            {{ partial "button.html" (dict "href" $store "text" "Download on the App Store" "appearance" "inverse" "size" "hero" "icon" "fa-brands fa-apple") }}
+            {{ partial "button.html" (dict "href" $store "text" "Download on the App Store" "appearance" "inverse" "size" "hero" "icon" "fa-brands fa-apple" "attrs" `data-umami-event="app-store-click" data-umami-event-platform="ios" data-umami-event-location="ios-hero"`) }}
             {{- else }}
             <span class="btn btn-inverse btn-hero btn-disabled" aria-disabled="true">
                 <i class="fa-brands fa-apple" aria-hidden="true"></i> Coming soon to the App Store

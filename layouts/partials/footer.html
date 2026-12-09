@@ -15,7 +15,7 @@
             <nav aria-labelledby="footer-product">
                 <h2 id="footer-product">Product</h2>
                 <ul>
-                    <li><a href="{{ $base }}download">Download</a></li>
+                    <li><a href="{{ $base }}download" data-umami-event="download-cta-click" data-umami-event-location="footer">Download</a></li>
                     <li><a href="{{ $base }}ios/">iOS</a></li>
                     <li><a href="{{ $base }}download#browser">Browser extension</a></li>
                     <li><a href="{{ .Site.Params.webAppURL }}">OpenVireo Web</a></li>
@@ -28,7 +28,7 @@
                 <ul>
                     <li><a href="{{ $base }}docs/user-guide/openvireo-accounts/">How accounts work</a></li>
                     <li><a href="{{ $base }}verifying-signatures/">Verify signatures</a></li>
-                    <li><a href="{{ $base }}self-hosted/">Self-hosting</a></li>
+                    <li><a href="{{ $base }}self-hosted/" data-umami-event="self-hosted-click" data-umami-event-location="footer">Self-hosting</a></li>
                     <li><a href="{{ $base }}share-links/">Share links</a></li>
                     <li><a href="{{ $base }}account-recovery/">Account recovery</a></li>
                 </ul>
@@ -42,7 +42,7 @@
                     <li><a href="https://developer.openvireo.com/">Developers</a></li>
                     <li><a href="{{ $base }}blog/">Blog</a></li>
                     {{- with site.GetPage "/compare" }}
-                    <li><a href="{{ .RelPermalink }}">Compare</a></li>
+                    <li><a href="{{ .RelPermalink }}" data-umami-event="compare-click" data-umami-event-location="footer">Compare</a></li>
                     {{- end }}
                 </ul>
             </nav>
@@ -56,8 +56,8 @@
                     <li><a href="{{ .URL }}{{ .Params.fragment }}">{{ .Name }}</a></li>
                     {{- end }}
                     {{- end }}
-                    <li><a rel="me" href="https://github.com/openvireo/openvireo"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></li>
-                    <li><a href="https://github.com/openvireo/openvireo-browser"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> OpenVireo Browser</a></li>
+                    <li><a rel="me" href="https://github.com/openvireo/openvireo" data-umami-event="github-click" data-umami-event-repo="openvireo" data-umami-event-location="footer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></li>
+                    <li><a href="https://github.com/openvireo/openvireo-browser" data-umami-event="github-click" data-umami-event-repo="openvireo-browser" data-umami-event-location="footer"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> OpenVireo Browser</a></li>
                 </ul>
             </nav>
             {{- end }}

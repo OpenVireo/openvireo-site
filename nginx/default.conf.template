@@ -120,4 +120,10 @@ server {
   location ~ ^/docs/user-guide/database-sharing-with-keeshare(/|/index\.html)?$ {
     return 301 /docs/user-guide/openvireo-accounts/#_sharing_a_vault;
   }
+
+  # Links that picked up trailing punctuation from an autolinker, e.g. /verifying-signatures)) or
+  # /verifying-signatures): seen in the analytics. nginx matches the decoded path, so %29 counts as ).
+  location ~ "^/verifying-signatures[)\]:.,;]+/?$" {
+    return 301 /verifying-signatures/;
+  }
 }

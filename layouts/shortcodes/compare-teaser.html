@@ -1,0 +1,4 @@
+{{- /* One-line "See how OpenVireo compares" link to /compare/, shown only once those pages are published */ -}}
+{{- with site.GetPage "/compare" }}
+<p>Switching from another password manager? <a href="{{ .RelPermalink }}" data-umami-event="compare-click" data-umami-event-location="pricing-notes">See how OpenVireo compares <span aria-hidden="true">&rarr;</span></a></p>
+{{- end }}

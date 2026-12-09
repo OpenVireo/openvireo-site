@@ -36,9 +36,9 @@
         {{- end }}
         <div class="row cmp-header-actions">
             {{- $primary := .Params.primary | default (dict "href" (print site.BaseURL "download") "text" "Download OpenVireo") }}
-            {{ partial "button.html" (dict "href" (index $primary "href") "text" (index $primary "text") "appearance" "primary" "size" "large") }}
+            {{ partial "button.html" (dict "href" (index $primary "href") "text" (index $primary "text") "appearance" "primary" "size" "large" "attrs" (printf `data-umami-event="landing-primary-click" data-umami-event-page="%s"` $.File.ContentBaseName)) }}
             {{- with .Params.secondary }}
-            {{ partial "button.html" (dict "href" .href "text" .text "appearance" "outline" "size" "large") }}
+            {{ partial "button.html" (dict "href" .href "text" .text "appearance" "outline" "size" "large" "attrs" (printf `data-umami-event="landing-secondary-click" data-umami-event-page="%s"` $.File.ContentBaseName)) }}
             {{- end }}
         </div>
     </div>
