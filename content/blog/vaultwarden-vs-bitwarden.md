@@ -4,6 +4,7 @@ seoTitle: "Vaultwarden vs Bitwarden, hosted and self-hosted compared"
 author: "Bongani Mbigi"
 date: 2026-12-19
 category: "Security"
+announce: false
 description: "Vaultwarden or Bitwarden? Hosted Bitwarden, self-hosted Bitwarden, Bitwarden lite and Vaultwarden compared on cost, requirements, features, audits and support."
 ---
 

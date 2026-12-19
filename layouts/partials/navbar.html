@@ -7,9 +7,10 @@
 
 {{- $webApp := .Site.Params.webAppURL }}
 
-{{- /* The homepage hero has its own "New" pill, so the strip is left off there */}}
+{{- /* The newest post; `announce: false` in a post's front matter keeps it out. The homepage hero has its own "New"
+   pill, so the strip is left off there */}}
 {{- if not .IsHome }}
-{{- with first 1 (where .Site.RegularPages "Section" "blog").ByPublishDate.Reverse }}{{ with index . 0 }}
+{{- with first 1 (where (where .Site.RegularPages "Section" "blog") "Params.announce" "ne" false).ByPublishDate.Reverse }}{{ with index . 0 }}
 <a class="announce-bar" href="{{ .Permalink }}">
     <span class="announce-tag">New</span>
     <span class="announce-text">{{ .Title }}</span>
