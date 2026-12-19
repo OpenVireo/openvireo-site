@@ -1,0 +1,33 @@
+{{- /* JSON-LD: who OpenVireo is and what the app is on the homepage, BlogPosting on posts. The landing and compare
+   layouts add their own FAQPage. */ -}}
+{{- $org := dict "@type" "Organization" "@id" (print site.BaseURL "#organization") "name" "OpenVireo" "url" site.BaseURL
+    "logo" ("assets/brand/openvireo-logo-512.png" | absURL) "email" "admin@openvireo.com"
+    "sameAs" (slice "https://github.com/openvireo") -}}
+{{- $schema := "" -}}
+{{- if .IsHome -}}
+  {{- $app := dict "@type" "SoftwareApplication" "@id" (print site.BaseURL "#app") "name" "OpenVireo" "url" site.BaseURL
+      "description" site.Params.homeDescription "applicationCategory" "SecurityApplication"
+      "operatingSystem" "Windows, macOS, Linux, iOS" "downloadUrl" ("download/" | absURL)
+      "screenshot" ("assets/img/screenshots/welcome_screen.png" | absURL)
+      "license" "https://www.gnu.org/licenses/gpl-3.0.html"
+      "publisher" (dict "@id" (print site.BaseURL "#organization"))
+      "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD") -}}
+  {{- with site.GetPage "/download" -}}{{- with .Params.version.version -}}
+    {{- $app = merge $app (dict "softwareVersion" (string .)) -}}
+  {{- end -}}{{- end -}}
+  {{- $site := dict "@type" "WebSite" "@id" (print site.BaseURL "#website") "name" "OpenVireo" "url" site.BaseURL
+      "publisher" (dict "@id" (print site.BaseURL "#organization")) -}}
+  {{- $schema = dict "@context" "https://schema.org" "@graph" (slice $org $site $app) -}}
+{{- else if and .IsPage (eq .Section "blog") -}}
+  {{- $published := .PublishDate.Format "2006-01-02" -}}
+  {{- $modified := partial "seo/lastmod.html" . -}}
+  {{- if lt $modified $published -}}{{- $modified = $published -}}{{- end -}}
+  {{- $schema = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" .Description
+      "datePublished" $published "dateModified" $modified
+      "image" ("assets/img/social-media-share-image.png" | absURL)
+      "mainEntityOfPage" .Permalink "publisher" $org
+      "author" (dict "@type" "Person" "name" (.Params.author | default "OpenVireo") "url" ("about/" | absURL)) -}}
+{{- end -}}
+{{- with $schema }}
+    <script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end -}}

@@ -289,7 +289,7 @@
             </a>
         </div>
         {{- with site.GetPage "/compare" }}
-        <p class="ov-soft-note">Coming from another password manager? <a href="{{ .RelPermalink }}" data-umami-event="compare-click" data-umami-event-location="home-pricing">See how OpenVireo compares</a>, then bring your passwords with you: OpenVireo imports from 1Password, Bitwarden, Proton Pass and any KeePass app (<a href="{{ $base }}docs/user-guide/importing-databases/">how importing works</a>).</p>
+        <p class="ov-soft-note">Coming from another password manager? <a href="{{ .RelPermalink }}" data-umami-event="compare-click" data-umami-event-location="home-pricing">See how OpenVireo compares</a> with {{ $n := len .Pages }}{{ range $i, $p := .Pages.ByWeight }}{{ if $i }}{{ if eq (add $i 1) $n }} and {{ else }}, {{ end }}{{ end }}<a href="{{ .RelPermalink }}" data-umami-event="compare-click" data-umami-event-location="home-pricing">{{ strings.TrimPrefix "OpenVireo vs " .Title }}</a>{{ end }}, then bring your passwords with you: OpenVireo imports from 1Password, Bitwarden, Proton Pass and any KeePass app (<a href="{{ $base }}docs/user-guide/importing-databases/">how importing works</a>).</p>
         {{- end }}
     </div>
 </section>

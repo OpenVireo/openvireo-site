@@ -28,3 +28,24 @@ $latin-ext-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02F
 @include variable-face('Inter Tight', 'inter-tight', 'inter-tight-latin-wght-normal', normal, $latin-range);
 @include variable-face('JetBrains Mono', 'jetbrains-mono', 'jetbrains-mono-latin-ext-wght-normal', normal, $latin-ext-range);
 @include variable-face('JetBrains Mono', 'jetbrains-mono', 'jetbrains-mono-latin-wght-normal', normal, $latin-range);
+
+// Arial (Liberation Sans on Linux) scaled to the size of the web fonts, shown until they load so that text doesn't
+// reflow when they swap in. Measured from the font files above: the average letter width, then ascent and descent.
+@mixin fallback-face($family, $weights, $local, $size, $ascent, $descent) {
+    @font-face {
+        font-family: $family;
+        src: $local;
+        font-weight: $weights;
+        size-adjust: $size;
+        ascent-override: $ascent;
+        descent-override: $descent;
+        line-gap-override: 0%;
+    }
+}
+
+$arial: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
+$arial-bold: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
+@include fallback-face('Inter Fallback', 100 500, $arial, 107.32%, 90.26%, 22.48%);
+@include fallback-face('Inter Fallback', 600 900, $arial-bold, 101.97%, 95.01%, 23.66%);
+@include fallback-face('Inter Tight Fallback', 100 500, $arial, 96.64%, 100.24%, 24.96%);
+@include fallback-face('Inter Tight Fallback', 600 900, $arial-bold, 97.28%, 99.59%, 24.8%);

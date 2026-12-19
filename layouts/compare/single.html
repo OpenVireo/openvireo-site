@@ -8,8 +8,6 @@
       faq         list of {q, a}; a may hold HTML. Also emitted as FAQPage JSON-LD.
     The page body (.Content) holds the prose sections; the tables come from data/compare.
 */ -}}
-{{- define "title" }}<title>{{ .Params.seoTitle | default .Title }}</title>{{ end }}
-
 {{- define "head" }}
 {{- with .Params.faq }}
 {{- $items := slice }}

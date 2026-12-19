@@ -108,6 +108,11 @@ server {
   # overridden in any location, so it is on every response, the redirects below included.
   add_header Strict-Transport-Security "${HSTS}" always;
 
+  # One address for the site: www goes to the bare domain, path and query string kept
+  if ($host = www.openvireo.com) {
+    return 301 https://openvireo.com$request_uri;
+  }
+
   # Moved developer docs (see the map above), query string kept. A server-level return runs before
   # location matching and still gets the server-level headers.
   if ($developer_docs_path) {

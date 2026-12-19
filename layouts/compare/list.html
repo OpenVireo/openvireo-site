@@ -2,8 +2,6 @@
     /compare/: every product in data/compare in one matrix, plus a card per comparison page.
     Front matter: seoTitle, lead (HTML allowed).
 */ -}}
-{{- define "title" }}<title>{{ .Params.seoTitle | default .Title }}</title>{{ end }}
-
 {{- define "main" }}
 {{- $products := site.Data.compare.products }}
 {{- $competitors := where $products "id" "!=" "openvireo" }}

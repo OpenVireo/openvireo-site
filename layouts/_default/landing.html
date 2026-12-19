@@ -11,8 +11,6 @@
       faq         list of {q, a}; a may hold HTML. Also emitted as FAQPage JSON-LD.
     Reuses the /compare/ styles (cmp-header, cmp-points, cmp-section).
 */ -}}
-{{- define "title" }}<title>{{ .Params.seoTitle | default (print .Title " – OpenVireo") }}</title>{{ end }}
-
 {{- define "head" }}
 {{- with .Params.faq }}
 {{- $items := slice }}

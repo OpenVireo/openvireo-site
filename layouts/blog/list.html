@@ -1,5 +1,4 @@
 {{- define "head-meta" }}
-<meta name="robots" content="noindex, follow">
 <link rel="alternate" type="application/rss+xml" href="{{ .Site.BaseURL }}blog/index.xml" title="{{ .Page.Title }}">
 {{ end }}
 
@@ -8,7 +7,7 @@
 <div class="section section-small blog">
     <div class="container">
         <div class="grid grid-2 grid-match">
-        {{ $paginator := .Paginate  (where .Site.RegularPages.ByPublishDate.Reverse "Section" .Page.Section ) }}
+        {{ $paginator := partial "blog-paginator.html" . }}
         {{- if not $paginator.Pages }}
             <p>No posts yet. News about OpenVireo releases will appear here.</p>
         {{- end }}

@@ -26,7 +26,7 @@
     --mk-radius-panel: var(--borderRadius4XLarge);
 
     --mk-display-font-weight: 700;
-    --fontFamilyDisplay: 'Inter Tight', Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+    --fontFamilyDisplay: 'Inter Tight', 'Inter Tight Fallback', Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
 
     // Redesign palette (homepage, pricing, header, footer). Light values here, dark below.
     --ov-ink: #0b0f0c;              // headings and strong text

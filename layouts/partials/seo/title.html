@@ -1,0 +1,19 @@
+{{- /* The <title> and og:title: front matter `seoTitle`, or the page title plus the site name. The site name is
+   left off when the title already has it, except in the guides, where it names the product, not the site. */ -}}
+{{- $title := "" -}}
+{{- if .Params.seoTitle -}}
+  {{- $title = .Params.seoTitle -}}
+{{- else if .IsHome -}}
+  {{- $title = site.Params.homeTitle | default site.Title -}}
+{{- else -}}
+  {{- $title = print .Title (partial "title-guide.html" .) -}}
+  {{- if or (eq .Section "docs") (not (strings.Contains .Title "OpenVireo")) -}}
+    {{- $title = print $title " – OpenVireo" -}}
+  {{- end -}}
+{{- end -}}
+{{- if and .IsSection (eq .Section "blog") -}}
+  {{- with partial "blog-paginator.html" . -}}
+    {{- if gt .PageNumber 1 -}}{{- $title = printf "%s (page %d)" $title .PageNumber -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

@@ -1,0 +1,14 @@
+{{- /* Hugo's sitemap, with dates from partials/seo/lastmod.html and without pages whose canonical is another page */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range where .Pages "Sitemap.Disable" "ne" true }}
+  {{- if and .Permalink (not .Params.canonical) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- with partial "seo/lastmod.html" . }}
+    <lastmod>{{ . }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end }}
+{{- end }}
+</urlset>

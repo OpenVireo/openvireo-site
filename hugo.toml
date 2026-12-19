@@ -2,6 +2,9 @@ title = 'OpenVireo Password Manager'
 baseURL = 'https://openvireo.com'
 locale = 'en-us'
 
+# No tags or categories are used, so don't publish empty /tags/ and /categories/ pages
+disableKinds = ['taxonomy', 'term']
+
 [params]
 # Homepage <title> and the default meta description (pages without their own description)
 homeTitle = 'OpenVireo: Open-Source, KeePass-Compatible Password Manager'

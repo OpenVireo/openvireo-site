@@ -1,0 +1,3 @@
+{{- /* The blog's paginator. The head (title, canonical) and the list both need it, and Hugo wants every .Paginate
+   call on a page to be the same. */ -}}
+{{- return .Paginate (where .Site.RegularPages.ByPublishDate.Reverse "Section" .Section) -}}

@@ -149,3 +149,12 @@ doctl apps update <app-id> --spec .do/app.yaml   # app ids are listed by `doctl 
 
 App Platform needs access to the repository through its GitHub app, and the domains need DNS records pointing at
 the app (the control panel shows them under **Settings → Domains**).
+
+## Page dates in the sitemap
+
+`sitemap.xml` and the blog's structured data take each page's last change from `data/lastmod.json`, because the
+Docker build has no git history. After changing content, update it and commit it with the change:
+
+```bash
+npm run lastmod
+```

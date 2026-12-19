@@ -88,7 +88,7 @@ for (const [step, ref] of Object.entries(brandWeb)) {
 
 // --- Themes ---------------------------------------------------------------------------------
 
-const fontFamilyBase = `Inter, 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif`;
+const fontFamilyBase = `Inter, 'Inter Fallback', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif`;
 const fontFamilyMonospace = `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace`;
 const light = { ...createLightTheme(brand), fontFamilyBase, fontFamilyMonospace };
 const dark = { ...createDarkTheme(brand), fontFamilyBase, fontFamilyMonospace };

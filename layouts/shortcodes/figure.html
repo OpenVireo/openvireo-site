@@ -1,6 +1,10 @@
+{{- /* The image's own size goes in width/height, so the browser keeps room for it before it loads. The box never gets
+   taller than `height`: the width is capped to match instead of using max-height, which would squash it. */ -}}
+{{- $maxHeight := .Get "height" | default "500px" }}
+{{- $size := imageConfig (print "static/" (.Get "src")) }}
 <figure{{ if (.Get "lightbox" | default true) }} data-lightbox{{ end }}{{ if .Get "class" }} class="{{ .Get "class" }}"{{ end }}>
     <a href="{{ .Site.BaseURL }}{{ index .Params "src" }}">
-        <img style="max-width: {{ or (index .Params "width") "100%" }}; max-height: {{ or (index .Params "height") "500px" }};" alt="{{ index .Params "alt" }}" src="{{ .Site.BaseURL }}{{ index .Params "src" }}" loading="lazy">
+        <img width="{{ $size.Width }}" height="{{ $size.Height }}" style="max-width: {{ printf "min(%s, calc(%s * %d / %d))" (.Get "width" | default "100%") $maxHeight $size.Width $size.Height | safeCSS }}; height: auto;" alt="{{ index .Params "alt" }}" src="{{ .Site.BaseURL }}{{ index .Params "src" }}" loading="lazy">
     </a>
     <figcaption>{{ or (index .Params "figcaption") (index .Params "alt") }}</figcaption>
 </figure>

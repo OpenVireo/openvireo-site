@@ -1,0 +1,7 @@
+{{- /* Canonical URL: front matter `canonical`, or the page's own URL. Pages 2 and up of the blog are their own. */ -}}
+{{- $url := .Permalink -}}
+{{- with .Params.canonical -}}{{- $url = . | absURL -}}{{- end -}}
+{{- if and .IsSection (eq .Section "blog") -}}
+  {{- $url = (partial "blog-paginator.html" .).URL | absURL -}}
+{{- end -}}
+{{- return $url -}}

@@ -1,0 +1,11 @@
+{{- /* When the page's content last changed: data/lastmod.json (npm run lastmod), or the front matter date.
+   Empty when neither is known. */ -}}
+{{- $date := "" -}}
+{{- $key := "layouts/_default/index.html" -}}
+{{- with .File -}}{{- $key = print "content/" (path.Clean .Path) -}}{{- end -}}
+{{- with index site.Data.lastmod $key -}}
+  {{- $date = . -}}
+{{- else -}}
+  {{- if not .Date.IsZero -}}{{- $date = .Date.Format "2006-01-02" -}}{{- end -}}
+{{- end -}}
+{{- return $date -}}
