@@ -211,6 +211,15 @@ table {
     }
 }
 
+// Wide tables in posts scroll on their own on a phone instead of widening the page
+@media (max-width: 640px) {
+    .blog-content table {
+        display: block;
+        overflow-x: auto;
+        font-size: var(--fontSizeBase300);
+    }
+}
+
 details > summary {
     cursor: pointer;
 }

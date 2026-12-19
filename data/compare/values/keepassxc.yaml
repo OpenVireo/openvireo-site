@@ -3,7 +3,7 @@
 open_source: {v: "yes", note: "GPLv3", source: "https://keepassxc.org/", checked: "2026-11-08"}
 no_account: {v: "yes", note: "No accounts at all", source: "https://keepassxc.org/", checked: "2026-11-08"}
 open_format: {v: "yes", note: "KeePass (KDBX)", source: "https://keepassxc.org/", checked: "2026-11-08"}
-sync: {v: "no", note: "Keep the file in Dropbox, Nextcloud or similar", source: "https://keepassxc.org/docs/", checked: "2026-11-08"}
+sync: {v: "no", note: "Keep the file in Dropbox, Nextcloud or similar, or sync it with your own commands", source: "https://keepassxc.org/docs/KeePassXC_UserGuide", checked: "2026-12-19"}
 self_host: {v: "na", note: "No server", source: "https://keepassxc.org/docs/", checked: "2026-11-08"}
 desktop: {v: "yes", note: "Native app for Windows, macOS and Linux", source: "https://keepassxc.org/", checked: "2026-11-08"}
 mobile: {v: "no", note: "No official app; third-party KeePass apps open the same file", source: "https://keepassxc.org/docs/", checked: "2026-11-08"}
@@ -16,7 +16,7 @@ ssh: {v: "yes", note: "In the desktop app", source: "https://keepassxc.org/", ch
 hw_unlock: {v: "yes", note: "YubiKey challenge-response and key files", source: "https://keepassxc.org/", checked: "2026-11-08"}
 two_secret: {v: "na", note: "No account; your file, password and optional key file", source: "https://keepassxc.org/", checked: "2026-11-08"}
 account_2fa: {v: "na", note: "No accounts", source: "https://keepassxc.org/", checked: "2026-11-08"}
-audit: {v: "yes", note: "Independent audit in 2023; ANSSI CSPN certification for 2.7.9", source: "https://keepassxc.org/docs/", checked: "2026-11-08"}
+audit: {v: "yes", note: "Independent audit in 2023; ANSSI CSPN certification for 2.7.9", source: "https://keepassxc.org/audits/", checked: "2026-12-19"}
 sharing: {v: "partial", note: "KeeShare: sync a shared file", source: "https://keepassxc.org/", checked: "2026-11-08"}
 share_links: {v: "no", note: "None", source: "https://keepassxc.org/", checked: "2026-11-08"}
 emergency: {v: "na", note: "No accounts", source: "https://keepassxc.org/", checked: "2026-11-08"}

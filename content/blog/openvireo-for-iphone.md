@@ -76,7 +76,7 @@ members after comparing their fingerprints, and choose who can open each vault.
 - **AutoFill** for passwords and passkeys in Safari and your apps, from your account vaults and your KeePass files.
 - **Face ID** to unlock at a glance. OpenVireo locks itself again when you leave it, after the time you choose.
 - **Share links** to send a password to someone who doesn't use OpenVireo.
-- **Your own server.** Point the app at the open-source sync server and keep your KeePass files in step on every
+- **Your own server.** Point the app at a [self-hosted sync server](/self-hosted/) and keep your KeePass files in step on every
   device.
 
 ## Get it

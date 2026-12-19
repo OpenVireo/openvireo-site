@@ -27,7 +27,9 @@ faq:
     Bitwarden's apps, including Android.</p>
 <p><strong>Pick the OpenVireo Sync Server</strong> if you want a server that only ever stores encrypted files, and
     a complete KeePass file on every device that any KeePass app can open, with or without the server. See
-    <a href="/self-hosted/">self-hosting with OpenVireo</a> for how it works.</p>
+    <a href="/self-hosted/">OpenVireo's self-hosted password manager</a> for how it works.</p>
+<p>Still choosing between Vaultwarden and the official server? See
+    <a href="/blog/vaultwarden-vs-bitwarden/">Vaultwarden vs Bitwarden</a>.</p>
 
 <h2 id="different">Where OpenVireo is different</h2>
 <div class="cmp-points">
@@ -68,13 +70,17 @@ faq:
         your server but isn't self-hostable.</li>
     <li><strong>More features in the server.</strong> Emergency access, Send, and two-step sign-in with FIDO2,
         YubiKey and Duo.</li>
+    <li><strong>Published reviews.</strong> Vaultwarden's code has been reviewed for Germany's BSI, with the results
+        published. OpenVireo hasn't had a third-party audit yet.</li>
     <li><strong>A big community.</strong> Vaultwarden is widely used, with plenty of guides for every kind of
         setup.</li>
 </ul>
 
 <h2 id="security">How the security compares</h2>
-<p>Neither server has had a published third-party audit yet; an independent audit of OpenVireo is planned. Both rely on end-to-end encryption: the server stores
-    data it can't decrypt.</p>
+<p>Both rely on end-to-end encryption: the server stores data it can't decrypt. Vaultwarden has had outside review:
+    Germany's BSI <a href="https://github.com/dani-garcia/vaultwarden/wiki/Audits">published a code review</a> of
+    version 1.30.3 in 2024, and a penetration test the same year reported three more flaws. OpenVireo hasn't had a
+    third-party audit yet; one is planned.</p>
 <p>With Vaultwarden, the Bitwarden apps encrypt each item and the server stores them in its database. With the
     OpenVireo Sync Server, the server stores each database as a single encrypted KeePass file and never looks
     inside it. Each device signs in with its own access token, which you can revoke if a device is lost; see

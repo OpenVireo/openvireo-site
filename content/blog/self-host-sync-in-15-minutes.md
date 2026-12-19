@@ -11,7 +11,7 @@ The OpenVireo Sync Server keeps your KeePass files in sync between your computer
 control. It's one free, open-source program, and it never sees your passwords: it stores encrypted files and nothing
 it can open. This guide takes you from an empty server to two synced devices, with HTTPS, in about 15 minutes. It uses the
 sync server 0.3.0, the current release. For what self-hosting gives you and what it doesn't, see
-[self-hosting OpenVireo](/self-hosted/).
+[OpenVireo as a self-hosted password manager](/self-hosted/).
 
 <!--more-->
 

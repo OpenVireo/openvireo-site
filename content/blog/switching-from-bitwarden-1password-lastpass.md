@@ -1,14 +1,15 @@
 ---
-title: "Switching from Bitwarden, 1Password, LastPass or Proton Pass"
+title: "Switching from LastPass, Bitwarden, 1Password or Proton Pass"
+seoTitle: "Switch from LastPass, Bitwarden, 1Password or Proton Pass"
 author: "Bongani Mbigi"
 date: 2026-11-18
 category: "Features"
-description: "How to export your passwords from Bitwarden, 1Password, LastPass or Proton Pass and import them into OpenVireo, straight into a vault that syncs to your iPhone and the web."
+description: "How to export your passwords from LastPass, Bitwarden, 1Password or Proton Pass and import them into OpenVireo, and what each export leaves behind."
 ---
 
 Moving password managers sounds like a weekend project. With OpenVireo it's about ten minutes: export from your old
 app, import in OpenVireo on your computer, and your passwords are in a vault that syncs to your iPhone and the web.
-This guide covers Bitwarden, 1Password, LastPass and Proton Pass.
+This guide covers LastPass, Bitwarden, 1Password and Proton Pass, including what each one's export leaves out.
 
 <!--more-->
 
@@ -40,8 +41,17 @@ If you're on 1Password 7, you can use an **OPVault** folder instead: save your v
 
 ### LastPass
 
-LastPass exports a CSV file. In the LastPass browser extension or web vault, go to **Advanced options › Export**
-(sometimes under **Account options**), confirm with your master password, and save the file as `lastpass.csv`.
+LastPass exports a CSV file, from its browser extension. Click the LastPass icon in your browser's toolbar, open the
+**Account** tab and go to **Fix a problem yourself › Export vault items › Export data for use anywhere**. Confirm with
+your master password and the file downloads. On a work account, your admin may have turned exporting off.
+
+[LastPass's export](https://community.lastpass.com/kb/articles/40-export-vault-data-from-lastpass-as-a-generic-csv-file%EF%BB%BF)
+leaves some things out, so deal with these before you close the account:
+
+- **Two-factor codes stored in LastPass.** They aren't in the file. Turn two-factor off and on again at each site, and
+  save the new code in OpenVireo.
+- **Attachments.** Download them from LastPass and add them to the entries in OpenVireo.
+- **Custom fields and custom item types.** Copy over any you need.
 
 ### Proton Pass
 
@@ -70,9 +80,17 @@ Open a few entries you use often and compare them with the old app: logins, note
 try filling one in your browser with the [OpenVireo Browser extension]({{< baseurl >}}blog/openvireo-in-your-browser/),
 and on your iPhone with AutoFill.
 
-What comes across depends on what the export file contains. Logins, notes, URLs, custom fields and TOTP secrets
-usually do. Passkeys generally don't: they're tied to the app that created them, so plan to add a new passkey on the
-sites that use them.
+What comes across depends on what the export file contains. Logins, notes and URLs do. The rest varies:
+
+| From | Two-factor codes | Attachments | Passkeys |
+|---|---|---|---|
+| **LastPass** (`.csv`) | No | No | Assume not |
+| **Bitwarden** (`.json`) | Yes | No | Yes |
+| **1Password** (`.1pux`) | Yes | Yes | No |
+| **Proton Pass** (`.json`) | Yes | No | No |
+
+Where a passkey doesn't come across, sign in to that site another way and add a new one. Keep the old app until you
+have.
 
 ## 4. Clean up
 
@@ -88,5 +106,19 @@ Most password managers make it easy to come in and harder to leave. OpenVireo st
 (`.kdbx`) file, an open format that dozens of apps can read. If you ever want to leave, export the vault and open it in
 KeePassXC, KeePassium, Strongbox or KeePassDX. No conversion and no CSV full of plain-text passwords.
 
+## Is OpenVireo a good LastPass alternative?
+
+It is if you want a free plan that covers your computer *and* your phone, and passwords you can take elsewhere in an open
+format. [LastPass Free](https://www.lastpass.com/pricing) is limited to one type of device, computers or mobiles.
+OpenVireo's free account syncs one vault to your computers, your iPhone and the web.
+
+It isn't yet if you need Android or emergency access, which OpenVireo doesn't have, or a company with a long list of
+published audits. Bitwarden has all three.
+
+If you had a LastPass account in 2022, change your important passwords as you move them, if you haven't since. LastPass
+[said that December](https://blog.lastpass.com/posts/notice-of-recent-security-incident) that someone had copied a
+backup of customers' vault data.
+
 If you're still deciding, the [comparisons]({{< baseurl >}}compare/) go through OpenVireo next to
-[Bitwarden]({{< baseurl >}}compare/bitwarden/) and [1Password]({{< baseurl >}}compare/1password/).
+[Bitwarden]({{< baseurl >}}compare/bitwarden/) and [1Password]({{< baseurl >}}compare/1password/). If you'd rather keep
+your passwords off other people's servers, there's a [self-hosted password manager](/self-hosted/) option too.

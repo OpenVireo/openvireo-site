@@ -24,7 +24,7 @@ Releases are built and signed automatically on GitHub Actions, from tagged sourc
 - **Everything:** each release contains `SHA256SUMS.txt`, the SHA-256 hash of every file, and `SHA256SUMS.txt.asc`, a
   signature of that list made with the release key.
 
-The same applies beyond the desktop app. The `ov` command line tool and the self-hosted sync server are published as
+The same applies beyond the desktop app. The `ov` command line tool and the [self-hosted sync server](/self-hosted/) are published as
 signed binaries for Linux, macOS and Windows too.
 
 ## Updates that check themselves

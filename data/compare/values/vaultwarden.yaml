@@ -16,11 +16,11 @@ ssh: {v: "partial", note: "Bitwarden's desktop app; needs a recent server", sour
 hw_unlock: {v: "no", note: "Security keys are for two-step sign-in", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
 two_secret: {v: "no", note: "Master password only", source: "https://bitwarden.com/help/bitwarden-security-white-paper/", checked: "2026-11-08"}
 account_2fa: {v: "yes", note: "FIDO2, YubiKey OTP and Duo", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
-audit: {v: "no", note: "None", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
+audit: {v: "yes", note: "Code review for Germany's BSI, published in 2024 (v1.30.3)", source: "https://github.com/dani-garcia/vaultwarden/wiki/Audits", checked: "2026-12-19"}
 sharing: {v: "yes", note: "Organizations, collections and groups", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
 share_links: {v: "yes", note: "Send", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
 emergency: {v: "yes", note: "Included", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
-machines: {v: "no", note: "Secrets Manager is not supported", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
+machines: {v: "no", note: "Secrets Manager is not supported", source: "https://github.com/dani-garcia/vaultwarden/blob/main/src/db/models/organization.rs", checked: "2026-12-19"}
 price_free: {v: "text", note: "The software is free; you pay for the server", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
 price_personal: {v: "na", note: "No plans", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}
 price_family: {v: "na", note: "No plans", source: "https://github.com/dani-garcia/vaultwarden", checked: "2026-11-08"}

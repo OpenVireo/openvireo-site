@@ -19,7 +19,7 @@ faq:
   - q: Is OpenVireo cheaper than Bitwarden?
     a: Yes, on every paid plan. OpenVireo Premium is $18 a year against Bitwarden's $19.80, and Families is $40 against $47.88, both for 6 people. Teams is $40 per member a year against $48, and Business is $60 against Bitwarden Enterprise at $72. What OpenVireo includes free, such as one-time codes and a service account, Bitwarden puts in paid plans or a separate product.
   - q: Can I host OpenVireo myself, like Bitwarden?
-    a: Yes. The <a href="https://developer.openvireo.com/self-hosting/">OpenVireo Sync Server</a> is free with no limits. It syncs each user's own devices; it doesn't share vaults between users. For sharing, use a hosted account's organizations.
+    a: Yes. OpenVireo's <a href="/self-hosted/">self-hosted sync server</a> is free with no limits. It syncs each user's own devices; it doesn't share vaults between users. For sharing, use a hosted account's organizations.
   - q: Does OpenVireo have an Android app?
     a: Not yet. OpenVireo runs on Windows, macOS, Linux, iPhone and in the browser. Bitwarden has an Android app.
 ---
@@ -77,7 +77,7 @@ faq:
     <li><strong>More of its code is public.</strong> The code for all of Bitwarden's apps is on GitHub, with GPLv3
         builds published there, though the store and download builds are now commercially licensed. OpenVireo's
         web app, iPhone app and account service are not open source.</li>
-    <li><strong>Finer sharing.</strong> Bitwarden shares collections of items inside an organization. OpenVireo
+    <li><strong>Finer sharing.</strong> Bitwarden shares folders of items inside an organization. OpenVireo
         shares whole vaults, and single items only through share links.</li>
 </ul>
 
@@ -87,8 +87,9 @@ faq:
     With OpenVireo, it's your password combined with a 128-bit Secret Key that never leaves your devices. The
     same design is used by 1Password. OpenVireo also signs you in with OPAQUE, so your password never reaches the
     server, not even during sign-in.</p>
-<p>Bitwarden encrypts each item separately, which allows sharing at the item and collection level. OpenVireo
-    encrypts each vault as one KeePass file, which keeps it readable by any KeePass app.</p>
+<p>Bitwarden encrypts each item separately, which allows sharing at the item and shared folder level. OpenVireo
+    encrypts each vault as one KeePass file, which keeps it readable by any KeePass app. For the wider choice between
+    a service and a file, see <a href="/blog/keepass-keepassxc-vs-bitwarden/">KeePass and KeePassXC vs Bitwarden</a>.</p>
 <p>Bitwarden backs its design with a public record of third-party audits. OpenVireo doesn't have one yet. An
     independent audit is planned; until then, you'll need to judge it on its <a href="https://github.com/openvireo">open-source code</a> and design.</p>
 
